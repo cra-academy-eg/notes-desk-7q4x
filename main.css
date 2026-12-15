@@ -1743,3 +1743,9 @@
 .cra-lecture-locked .cra-lecture-name {
   color: var(--cra-ink2);
 }
+.cra-bar-caption {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--cra-ink3);
+  line-height: 1.7;
+}
