@@ -1163,6 +1163,10 @@
 .cra-answer-why p {
   margin: 0;
 }
+.cra-answer-why p.cra-answer-picked {
+  color: #8c2f2f;
+  font-weight: 600;
+}
 .cra-answer-source {
   font-size: 11px;
   color: var(--cra-ink3);

@@ -35776,6 +35776,31 @@ Error generating stack: ` + i.message + `
     ] }) });
   }
 
+  // src/lib/labels.ts
+  var wordsIn = (value) => {
+    if (typeof value === "string") return value.trim().split(/\s+/).filter(Boolean).length;
+    if (Array.isArray(value)) return value.reduce((sum, item) => sum + wordsIn(item), 0);
+    if (value && typeof value === "object") {
+      return Object.values(value).reduce((sum, item) => sum + wordsIn(item), 0);
+    }
+    return 0;
+  };
+  function readingMinutes(lecture) {
+    return Math.max(2, Math.ceil(wordsIn(lecture) / 150));
+  }
+  function lectureWord(count) {
+    return count >= 3 && count <= 10 ? "\u0645\u062D\u0627\u0636\u0631\u0627\u062A" : "\u0645\u062D\u0627\u0636\u0631\u0629";
+  }
+  function lectureCount(count) {
+    return `${count} ${lectureWord(count)}`;
+  }
+  function moduleWord(count) {
+    return count >= 3 && count <= 10 ? "\u0648\u062D\u062F\u0627\u062A" : "\u0648\u062D\u062F\u0629";
+  }
+  function moduleCount(count) {
+    return `${count} ${moduleWord(count)}`;
+  }
+
   // src/data/timetable.ts
   var HOURS_PER_DAY = 3;
   var STUDY_DAYS = 6;
@@ -36937,9 +36962,9 @@ Error generating stack: ` + i.message + `
           /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("p", { className: "cra-resume-meta", children: [
             "\u0627\u0644\u0645\u0633\u062A\u0648\u0649 ",
             next.level,
-            " \xB7 ",
-            next.minutes,
-            " \u062F\u0642\u064A\u0642\u0629 \xB7 ",
+            " \xB7 \u0642\u0631\u0627\u0621\u0629 ~",
+            readingMinutes(next),
+            " \u062F\u0642\u0627\u064A\u0642 \xB7 ",
             next.quiz.length,
             " \u0623\u0633\u0626\u0644\u0629 \u0641\u064A \u0646\u0647\u0627\u064A\u0629 \u0627\u0644\u0645\u062D\u0627\u0636\u0631\u0629"
           ] }),
@@ -36997,7 +37022,7 @@ Error generating stack: ` + i.message + `
         ] }, item.level)) }),
         /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(P, { children: (() => {
           const writtenLevels = levelCounts.filter((item) => item.written > 0);
-          const list = writtenLevels.map((item) => `\u0627\u0644\u0645\u0633\u062A\u0648\u0649 ${levelWord(item.level)} (${item.written} \u0645\u062D\u0627\u0636\u0631\u0629)`).join("\u060C ");
+          const list = writtenLevels.map((item) => `\u0627\u0644\u0645\u0633\u062A\u0648\u0649 ${levelWord(item.level)} (${lectureCount(item.written)})`).join("\u060C ");
           return `\u0627\u0644\u0645\u0643\u062A\u0648\u0628 \u0641\u0639\u0644\u064B\u0627 \u062F\u0644\u0648\u0642\u062A\u064A: ${list}. \u0643\u0644 \u0645\u0633\u062A\u0648\u0649 \u0628\u064A\u0641\u062A\u062D \u0628\u0639\u062F \u0627\u062C\u062A\u064A\u0627\u0632 \u0627\u0644\u0644\u064A \u0642\u0628\u0644\u0647 \u0628\u062F\u0631\u062C\u0629 ${PASS_MARK}% \u0641\u064A \u0643\u0644 \u0645\u062D\u0627\u0636\u0631\u0629\u060C \u0648\u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0644\u064A \u0644\u0633\u0647 \u0645\u0627 \u0627\u062A\u0643\u062A\u0628\u0634 \u0628\u064A\u0642\u0648\u0644\u0643 \u0643\u062F\u0647 \u0628\u062F\u0644 \u0645\u0627 \u064A\u0641\u062A\u062D \u0635\u0641\u062D\u0629 \u0641\u0627\u0636\u064A\u0629.`;
         })() })
       ] }),
@@ -37256,17 +37281,16 @@ Error generating stack: ` + i.message + `
             /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "cra-level-titles", children: [
               /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "cra-level-title", children: level.title }),
               /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "cra-level-sub", children: [
-                total,
-                " \u0645\u062D\u0627\u0636\u0631\u0629 \xB7 ",
-                level.modules.length,
-                " \u0648\u062D\u062F\u0627\u062A \xB7 \u0645\u0643\u062A\u0648\u0628 \u0645\u0646\u0647\u0627 ",
-                written.length
+                lectureCount(total),
+                " \xB7 ",
+                moduleCount(level.modules.length),
+                " \xB7 \u0645\u0643\u062A\u0648\u0628 \u0645\u0646\u0647\u0627 ",
+                lectureCount(written.length)
               ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "cra-level-status", children: written.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Tag, { tone: "sand", children: "\u0644\u0633\u0647 \u0645\u0627 \u0627\u062A\u0643\u062A\u0628\u0634" }) : passed ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Tag, { tone: "teal", children: "\u0645\u064F\u062C\u062A\u0627\u0632" }) : !state.unlocked ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Tag, { tone: "ink", children: [
               "\u0645\u0642\u0641\u0648\u0644 \xB7 \u0645\u0643\u062A\u0648\u0628 ",
-              written.length,
-              " \u0645\u062D\u0627\u0636\u0631\u0629"
+              lectureCount(written.length)
             ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Tag, { tone: "ink", children: [
               doneHere,
               " / ",
@@ -37279,8 +37303,8 @@ Error generating stack: ` + i.message + `
             written.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Bar, { value: doneHere / written.length * 100, label: "\u0625\u0646\u062C\u0627\u0632 \u0627\u0644\u0645\u0633\u062A\u0648\u0649" }),
             written.length > 0 && !state.unlocked && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Notice, { title: "\u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u062F\u0647 \u0645\u0642\u0641\u0648\u0644 \u0644\u062D\u062F \u0645\u0627 \u062A\u062C\u062A\u0627\u0632\u064A \u0627\u0644\u0644\u064A \u0642\u0628\u0644\u0647", tone: "note", children: [
               "\u0645\u062D\u0627\u0636\u0631\u0627\u062A\u0647 \u0645\u0643\u062A\u0648\u0628\u0629 \u0648\u062C\u0627\u0647\u0632\u0629 (",
-              written.length,
-              " \u0645\u062D\u0627\u0636\u0631\u0629)\u060C \u0648\u0645\u0634 \u0647\u062A\u0641\u062A\u062D \u0642\u0628\u0644 \u0645\u0627 \u062A\u062C\u062A\u0627\u0632\u064A \u0627\u0644\u0645\u0633\u062A\u0648\u0649 ",
+              lectureCount(written.length),
+              ")\u060C \u0648\u0645\u0634 \u0647\u062A\u0641\u062A\u062D \u0642\u0628\u0644 \u0645\u0627 \u062A\u062C\u062A\u0627\u0632\u064A \u0627\u0644\u0645\u0633\u062A\u0648\u0649 ",
               level.level - 1,
               " \u0628\u062F\u0631\u062C\u0629 ",
               PASS_MARK,
@@ -37315,12 +37339,14 @@ Error generating stack: ` + i.message + `
       }) }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(P, { children: [
         "\u0625\u062C\u0645\u0627\u0644\u064A \u0627\u0644\u0645\u062D\u0627\u0636\u0631\u0627\u062A \u0627\u0644\u0645\u0631\u0642\u0651\u0645\u0629 \u0641\u064A \u0627\u0644\u0645\u0646\u0647\u062C \u0643\u0644\u0647: ",
-        all.length,
-        " \u0645\u062D\u0627\u0636\u0631\u0629. \u0627\u0644\u0645\u0643\u062A\u0648\u0628 \u0645\u0646\u0647\u0627 \u0641\u0639\u0644\u064B\u0627: ",
-        writtenTotal,
-        " \u0645\u062D\u0627\u0636\u0631\u0629 \u0641\u064A ",
+        lectureCount(all.length),
+        ". \u0627\u0644\u0645\u0643\u062A\u0648\u0628 \u0645\u0646\u0647\u0627 \u0641\u0639\u0644\u064B\u0627: ",
+        lectureCount(writtenTotal),
+        " \u0641\u064A ",
         states.filter((state) => state.written.length > 0).length,
-        " \u0645\u0633\u062A\u0648\u064A\u0627\u062A\u060C \u0648\u0627\u0644\u0628\u0627\u0642\u064A \u0639\u0646\u0627\u0648\u064A\u0646 \u0641\u0642\u0637."
+        " \u0645\u0633\u062A\u0648\u064A\u0627\u062A",
+        writtenTotal < all.length ? "\u060C \u0648\u0627\u0644\u0628\u0627\u0642\u064A \u0639\u0646\u0627\u0648\u064A\u0646 \u0641\u0642\u0637" : "",
+        "."
       ] })
     ] });
   }
@@ -37340,7 +37366,7 @@ Error generating stack: ` + i.message + `
     const lockedCount = rows.filter((row) => !row.unlocked).length;
     const emptyLevels = states.filter((state) => state.written.length === 0);
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cra-page", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(H6, { sub: `${rows.length} \u0645\u062D\u0627\u0636\u0631\u0629 \u0645\u0643\u062A\u0648\u0628\u0629 \u062D\u062A\u0649 \u0627\u0644\u0622\u0646: ${rows.length - lockedCount} \u0645\u0641\u062A\u0648\u062D\u0629 \u0648${lockedCount} \u0645\u0643\u062A\u0648\u0628\u0629 \u0644\u0643\u0646 \u0645\u0642\u0641\u0648\u0644\u0629 \u0644\u062D\u062F \u0645\u0627 \u062A\u062C\u062A\u0627\u0632\u064A \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0644\u064A \u0642\u0628\u0644\u0647\u0627.`, children: "\u0627\u0644\u0645\u062D\u0627\u0636\u0631\u0627\u062A" }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(H6, { sub: `${lectureCount(rows.length)} \u0645\u0643\u062A\u0648\u0628\u0629 \u062D\u062A\u0649 \u0627\u0644\u0622\u0646: ${rows.length - lockedCount} \u0645\u0641\u062A\u0648\u062D\u0629 \u0648${lockedCount} \u0645\u0643\u062A\u0648\u0628\u0629 \u0644\u0643\u0646 \u0645\u0642\u0641\u0648\u0644\u0629 \u0644\u062D\u062F \u0645\u0627 \u062A\u062C\u062A\u0627\u0632\u064A \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0644\u064A \u0642\u0628\u0644\u0647\u0627.`, children: "\u0627\u0644\u0645\u062D\u0627\u0636\u0631\u0627\u062A" }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cra-actions-row", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Btn, { small: true, variant: filter === "all" ? "primary" : "secondary", onClick: () => setFilter("all"), children: [
           "\u0627\u0644\u0643\u0644 (",
@@ -37367,10 +37393,11 @@ Error generating stack: ` + i.message + `
               ": ",
               state.title
             ] }),
-            state.passed ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Tag, { tone: "teal", children: "\u0645\u064F\u062C\u062A\u0627\u0632" }) : state.unlocked ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Tag, { tone: "ink", children: [
-              state.written.length,
-              " \u0645\u062D\u0627\u0636\u0631\u0629 \u0645\u0643\u062A\u0648\u0628\u0629"
-            ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Tag, { tone: "sand", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Tag, { tone: "ink", children: [
+              lectureCount(state.written.length),
+              " \u0645\u0643\u062A\u0648\u0628\u0629"
+            ] }),
+            state.passed ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Tag, { tone: "teal", children: "\u0645\u064F\u062C\u062A\u0627\u0632" }) : state.unlocked ? null : /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(Tag, { tone: "sand", children: [
               "\u0645\u0642\u0641\u0648\u0644 \u0644\u062D\u062F \u0645\u0627 \u062A\u062C\u062A\u0627\u0632\u064A \u0627\u0644\u0645\u0633\u062A\u0648\u0649 ",
               state.level - 1
             ] })
@@ -37410,9 +37437,9 @@ Error generating stack: ` + i.message + `
                     /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "cra-lecture-name", children: lecture.title }),
                     /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "cra-lecture-meta", children: [
                       lecture.module,
-                      " \xB7 ",
-                      lecture.minutes,
-                      " \u062F\u0642\u064A\u0642\u0629 \xB7 ",
+                      " \xB7 \u0642\u0631\u0627\u0621\u0629 ~",
+                      readingMinutes(lecture),
+                      " \u062F\u0642\u0627\u064A\u0642 \xB7 ",
                       lecture.quiz.length,
                       " \u0623\u0633\u0626\u0644\u0629"
                     ] })
@@ -37490,8 +37517,9 @@ Error generating stack: ` + i.message + `
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cra-inline-tags", children: [
           /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Tag, { tone: "sand", children: [
-            lecture.minutes,
-            " \u062F\u0642\u064A\u0642\u0629"
+            "\u0642\u0631\u0627\u0621\u0629 ~",
+            readingMinutes(lecture),
+            " \u062F\u0642\u0627\u064A\u0642 + \u0648\u0627\u062C\u0628"
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Tag, { tone: "sand", children: [
             lecture.quiz.length,
@@ -38039,11 +38067,15 @@ Error generating stack: ` + i.message + `
                 " ",
                 quizItem.question.why
               ] }),
-              !isRight && picked?.why && /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("p", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("strong", { children: "\u0644\u064A\u0647 \u0627\u062E\u062A\u064A\u0627\u0631\u0643 \u063A\u0644\u0637:" }),
+              quizItem.question.options.filter((option) => !option.correct && option.why).map((option) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("p", { className: option.id === answerId ? "cra-answer-picked" : void 0, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("strong", { children: [
+                  "\u0644\u064A\u0647 \xAB",
+                  option.text,
+                  "\xBB \u063A\u0644\u0637:"
+                ] }),
                 " ",
-                picked.why
-              ] })
+                option.why
+              ] }, option.id))
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "cra-answer-source", children: [
               "\u0645\u0646 \u0645\u062D\u0627\u0636\u0631\u0629: ",
@@ -38108,7 +38140,7 @@ Error generating stack: ` + i.message + `
           " \u062A\u0645\u062A \u0627\u0644\u0625\u062C\u0627\u0628\u0629"
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Notice, { title: "\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u062A\u0635\u062D\u064A\u062D", tone: "note", children: "\u0627\u0644\u062A\u0635\u062D\u064A\u062D \u062A\u0644\u0642\u0627\u0626\u064A \u0644\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0645\u0648\u0636\u0648\u0639\u064A\u0629. \u0628\u0639\u062F \u0645\u0627 \u062A\u062E\u0644\u0635\u064A \u0647\u062A\u0634\u0648\u0641\u064A \u0644\u0643\u0644 \u0633\u0624\u0627\u0644: \u0625\u062C\u0627\u0628\u062A\u0643\u060C \u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0635\u062D\u064A\u062D\u0629\u060C \u0633\u0628\u0628 \u0635\u062D\u0629 \u0627\u0644\u0625\u062C\u0627\u0628\u0629\u060C \u0648\u0633\u0628\u0628 \u062E\u0637\u0623 \u0627\u0644\u0627\u062E\u062A\u064A\u0627\u0631 \u0627\u0644\u0644\u064A \u0627\u062E\u062A\u0631\u062A\u064A\u0647." })
+      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Notice, { title: "\u0637\u0631\u064A\u0642\u0629 \u0627\u0644\u062A\u0635\u062D\u064A\u062D", tone: "note", children: "\u0627\u0644\u062A\u0635\u062D\u064A\u062D \u062A\u0644\u0642\u0627\u0626\u064A \u0644\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0645\u0648\u0636\u0648\u0639\u064A\u0629. \u0628\u0639\u062F \u0645\u0627 \u062A\u062E\u0644\u0635\u064A \u0647\u062A\u0634\u0648\u0641\u064A \u0644\u0643\u0644 \u0633\u0624\u0627\u0644: \u0625\u062C\u0627\u0628\u062A\u0643\u060C \u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0635\u062D\u064A\u062D\u0629\u060C \u0633\u0628\u0628 \u0635\u062D\u0629 \u0627\u0644\u0625\u062C\u0627\u0628\u0629\u060C \u0648\u0633\u0628\u0628 \u062E\u0637\u0623 \u0643\u0644 \u0627\u062E\u062A\u064A\u0627\u0631 \u0645\u0646 \u0627\u0644\u0627\u062E\u062A\u064A\u0627\u0631\u0627\u062A \u0627\u0644\u062A\u0627\u0646\u064A\u0629." })
     ] });
   }
 
@@ -38470,8 +38502,8 @@ Error generating stack: ` + i.message + `
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Card, { title: "\u0646\u0633\u0628\u0629 \u0625\u0646\u062C\u0627\u0632\u0643 \u0627\u0644\u0622\u0646", meta: "\u0644\u0644\u0645\u0631\u062C\u0639\u064A\u0629", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(P, { children: [
         "\u0623\u0643\u0645\u0644\u062A\u0650 ",
-        progress.done.length,
-        " \u0645\u062D\u0627\u0636\u0631\u0629\u060C \u0648\u0633\u062C\u0644\u062A\u0650 ",
+        lectureCount(progress.done.length),
+        "\u060C \u0648\u0633\u062C\u0644\u062A\u0650 ",
         progress.hours,
         " \u0633\u0627\u0639\u0629 \u062F\u0631\u0627\u0633\u0629 \u0648",
         progress.practiceHours,
@@ -38918,7 +38950,7 @@ Error generating stack: ` + i.message + `
           const written = levels.filter((level) => lecturesForLevel(level.level).length > 0);
           const empty = levels.filter((level) => lecturesForLevel(level.level).length === 0).map((level) => level.level);
           const word = ["\u0627\u0644\u0623\u0648\u0644", "\u0627\u0644\u062B\u0627\u0646\u064A", "\u0627\u0644\u062B\u0627\u0644\u062B", "\u0627\u0644\u0631\u0627\u0628\u0639", "\u0627\u0644\u062E\u0627\u0645\u0633", "\u0627\u0644\u0633\u0627\u062F\u0633", "\u0627\u0644\u0633\u0627\u0628\u0639", "\u0627\u0644\u062B\u0627\u0645\u0646", "\u0627\u0644\u062A\u0627\u0633\u0639"];
-          return `\u0645\u0643\u062A\u0648\u0628 \u0628\u0627\u0644\u0643\u0627\u0645\u0644: ${written.map((level) => `\u0627\u0644\u0645\u0633\u062A\u0648\u0649 ${word[level.level - 1]} (${lecturesForLevel(level.level).length} \u0645\u062D\u0627\u0636\u0631\u0629)`).join("\u060C ")}. \u0643\u0644 \u0645\u0633\u062A\u0648\u0649 \u0628\u064A\u062A\u0641\u062A\u062D \u0628\u0639\u062F \u0627\u062C\u062A\u064A\u0627\u0632 \u0627\u0644\u0644\u064A \u0642\u0628\u0644\u0647 \u0628\u062F\u0631\u062C\u0629 ${PASS_MARK}% \u0641\u064A \u0643\u0644 \u0645\u062D\u0627\u0636\u0631\u0629.`;
+          return `\u0645\u0643\u062A\u0648\u0628 \u0628\u0627\u0644\u0643\u0627\u0645\u0644: ${written.map((level) => `\u0627\u0644\u0645\u0633\u062A\u0648\u0649 ${word[level.level - 1]} (${lectureCount(lecturesForLevel(level.level).length)})`).join("\u060C ")}. \u0643\u0644 \u0645\u0633\u062A\u0648\u0649 \u0628\u064A\u062A\u0641\u062A\u062D \u0628\u0639\u062F \u0627\u062C\u062A\u064A\u0627\u0632 \u0627\u0644\u0644\u064A \u0642\u0628\u0644\u0647 \u0628\u062F\u0631\u062C\u0629 ${PASS_MARK}% \u0641\u064A \u0643\u0644 \u0645\u062D\u0627\u0636\u0631\u0629.`;
         })(),
         (() => {
           const empty = levels.filter((level) => lecturesForLevel(level.level).length === 0).map((level) => level.level);
