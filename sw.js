@@ -2,7 +2,7 @@
 // رقم النسخة بيتحط وقت البناء، فالكاش القديم بيتشال تلقائيًا
 // والنسخة الجديدة بتوصل للجهاز بدل ما يفضل يخدم نسخة قديمة.
 
-const VERSION = '6c331c3cdbb6';
+const VERSION = 'd972bb4ecd08';
 const CACHE = `cra-${VERSION}`;
 
 const SHELL = [

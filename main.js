@@ -26033,7 +26033,7 @@ Error generating stack: ` + i.message + `
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "cra-resume-side", children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Stat, { label: "\u0625\u0646\u062C\u0627\u0632 \u0627\u0644\u0645\u062D\u0627\u0636\u0631\u0627\u062A \u0627\u0644\u0645\u0643\u062A\u0648\u0628\u0629", value: `${percent}%`, hint: `${doneCount} \u0645\u0646 ${allLectures.length} \u0645\u062D\u0627\u0636\u0631\u0629` }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Bar, { value: level1.percent, label: "\u0646\u0633\u0628\u0629 \u0625\u0646\u062C\u0627\u0632 \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0623\u0648\u0644" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Bar, { value: level1.percent, label: "\u0645\u062A\u0648\u0633\u0637 \u062F\u0631\u062C\u0627\u062A \u0627\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0623\u0648\u0644 (\u0645\u0634 \u0646\u0633\u0628\u0629 \u0627\u0644\u0625\u0646\u062C\u0627\u0632)" }),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Stat, { label: "\u062F\u0631\u062C\u0629 \u0627\u0644\u0646\u062C\u0627\u062D", value: `${PASS_MARK}%`, hint: "\u0634\u0631\u0637 \u0627\u0644\u0627\u0646\u062A\u0642\u0627\u0644 \u0644\u0644\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u062A\u0627\u0644\u064A" })
         ] })
       ] }),
@@ -26071,7 +26071,7 @@ Error generating stack: ` + i.message + `
         /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "cra-level-list", children: overview.map((item) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "cra-level-line", children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "cra-level-num", children: item.level }),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "cra-level-name", children: item.title }),
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "cra-level-state", children: item.written ? item.passed ? "\u0645\u064F\u062C\u062A\u0627\u0632" : `\u062C\u0627\u0647\u0632 \u0644\u0644\u062F\u0631\u0627\u0633\u0629 \xB7 ${item.percent}%` : "\u0647\u064A\u0643\u0644 \u0641\u0642\u0637" })
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "cra-level-state", children: item.written ? item.passed ? "\u0645\u064F\u062C\u062A\u0627\u0632" : `\u062C\u0627\u0647\u0632 \u0644\u0644\u062F\u0631\u0627\u0633\u0629 \xB7 \u0645\u062A\u0648\u0633\u0637 \u0627\u0644\u062F\u0631\u062C\u0627\u062A ${item.percent}%` : "\u0647\u064A\u0643\u0644 \u0641\u0642\u0637" })
         ] }, item.level)) }),
         /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(P, { children: (() => {
           const writtenLevels = levelCounts.filter((item) => item.written > 0);
