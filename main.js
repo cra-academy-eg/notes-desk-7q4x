@@ -26669,7 +26669,7 @@ Error generating stack: ` + i.message + `
       ) }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cra-lecture-actions", children: [
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Btn, { onClick: toggleDone, variant: isDone ? "secondary" : "primary", children: isDone ? "\u0625\u0644\u063A\u0627\u0621 \u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u0627\u0643\u062A\u0645\u0627\u0644" : "\u0623\u0646\u0647\u064A\u062A \u0627\u0644\u0645\u062D\u0627\u0636\u0631\u0629" }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Btn, { to: "/quiz", onClick: () => setProgress({ ...progress, currentQuiz: lecture.id, currentLecture: lecture.id }), variant: "primary", children: "\u0627\u0628\u062F\u0626\u064A \u0627\u062E\u062A\u0628\u0627\u0631 \u0627\u0644\u0645\u062D\u0627\u0636\u0631\u0629" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Btn, { to: "/quiz", onClick: () => setProgress({ ...progress, currentQuiz: `lecture:${lecture.id}`, currentLecture: lecture.id }), variant: "primary", children: "\u0627\u0628\u062F\u0626\u064A \u0627\u062E\u062A\u0628\u0627\u0631 \u0627\u0644\u0645\u062D\u0627\u0636\u0631\u0629" }),
         next && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Btn, { variant: "ghost", to: "/lecture", onClick: () => open(next.id), children: [
           "\u0627\u0644\u0645\u062D\u0627\u0636\u0631\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629: ",
           next.n
@@ -26833,6 +26833,9 @@ Error generating stack: ` + i.message + `
     return picked;
   }
   function buildQuizSet(progress, id2) {
+    if (!id2.includes(":") && lectureById(id2)) {
+      return buildQuizSet(progress, `lecture:${id2}`);
+    }
     if (id2.startsWith("lecture:")) {
       const lectureId = id2.slice("lecture:".length);
       const lecture = lectureById(lectureId);
@@ -26978,7 +26981,7 @@ Error generating stack: ` + i.message + `
                   variant: passed ? "secondary" : "primary",
                   to: lv.unlocked ? "/quiz" : void 0,
                   disabled: !lv.unlocked,
-                  onClick: () => setProgress({ ...progress, currentQuiz: lecture.id, currentLecture: lecture.id }),
+                  onClick: () => setProgress({ ...progress, currentQuiz: `lecture:${lecture.id}`, currentLecture: lecture.id }),
                   children: !lv.unlocked ? "\u0645\u0642\u0641\u0648\u0644" : stat ? "\u0625\u0639\u0627\u062F\u0629" : "\u0627\u0628\u062F\u0626\u064A"
                 }
               )
