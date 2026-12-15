@@ -35786,7 +35786,8 @@ Error generating stack: ` + i.message + `
     return 0;
   };
   function readingMinutes(lecture) {
-    return Math.max(2, Math.ceil(wordsIn(lecture) / 150));
+    const { quiz: _quiz, ...reading } = lecture;
+    return Math.max(2, Math.ceil(wordsIn(reading) / 150));
   }
   function lectureWord(count) {
     return count >= 3 && count <= 10 ? "\u0645\u062D\u0627\u0636\u0631\u0627\u062A" : "\u0645\u062D\u0627\u0636\u0631\u0629";
